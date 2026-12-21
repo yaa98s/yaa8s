@@ -18,19 +18,21 @@ This is a starter, not a finished social network. Group management, chat screens
 - A Supabase project.
 
 ## Run locally
-1. Extract the ZIP.
+1. Clone the repository or extract the ZIP archive.
 2. Run `npm install`.
 3. Copy `.env.example` to `.env.local`.
-4. Put your Supabase project URL and anon/publishable key in `.env.local`.
+4. Put your Supabase project URL and anon/publishable key in `.env.local`. The app uses only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 5. In Supabase SQL Editor, run `supabase/schema.sql`.
 6. In Supabase Authentication settings, configure the site URL and allowed redirect URLs. Enable Google only if you want that button to work.
 7. Run `npm run dev` and open the local URL printed in the terminal.
 
 ## Deploy to Vercel
-1. Push the extracted project files (not the ZIP itself) to a GitHub repository.
-2. Import that repository in Vercel.
-3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel Project Settings → Environment Variables.
-4. Deploy. The build command is `npm run build`.
+1. Push the project files (not the ZIP archive) to GitHub and import the repository in Vercel.
+2. In Vercel, open the project and go to **Settings → Environment Variables**.
+3. Add `NEXT_PUBLIC_SUPABASE_URL` with the Project URL from **Supabase → Project Settings → API**.
+4. Add `NEXT_PUBLIC_SUPABASE_ANON_KEY` with the project's anon/public key from the same Supabase page.
+5. Select the environments where each variable should be available (Production, Preview, and/or Development), then save.
+6. Redeploy the project so the new values are included in the build.
 
 ## Security notes
 - Never put a Supabase service-role key in browser code or in `NEXT_PUBLIC_*` variables.
